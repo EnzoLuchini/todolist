@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import enzoluchini.com.github.todolist.data.Tarefa
 import enzoluchini.com.github.todolist.viewmodel.TarefaViewModel
+import kotlinx.coroutines.flow.flowOf
 
 @Composable
 fun FormularioTarefaScreen(
@@ -33,10 +34,10 @@ fun FormularioTarefaScreen(
     tarefaId: Int,
     onVoltar: () -> Unit
 ) {
-    val tarefas by viewModel.tarefas.collectAsStateWithLifecycle()
-    val tarefaExistente = remember(tarefas, tarefaId) {
-        tarefas.find { it.id == tarefaId }
+    val tarefaFlow = remember(viewModel, tarefaId) {
+        if (tarefaId == 0) flowOf(null) else viewModel.observarTarefa(tarefaId)
     }
+    val tarefaExistente by tarefaFlow.collectAsStateWithLifecycle(initialValue = null)
 
     FormularioTarefaContent(
         isEdicao = tarefaId != 0,
