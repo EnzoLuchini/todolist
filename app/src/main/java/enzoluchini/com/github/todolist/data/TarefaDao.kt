@@ -13,6 +13,9 @@ interface TarefaDao {
     @Query("SELECT * FROM tarefas ORDER BY dataCriacao DESC")
     fun listarTodas(): Flow<List<Tarefa>>
 
+    @Query("SELECT * FROM tarefas WHERE id = :id LIMIT 1")
+    fun observarPorId(id: Int): Flow<Tarefa?>
+
     @Insert
     suspend fun inserir(tarefa: Tarefa)
 

@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import enzoluchini.com.github.todolist.data.Tarefa
 import enzoluchini.com.github.todolist.data.TarefaDatabase
 import enzoluchini.com.github.todolist.repository.TarefaRepository
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -22,6 +23,8 @@ class TarefaViewModel(private val repository: TarefaRepository) : ViewModel() {
         )
 
     fun inserir(tarefa: Tarefa) = viewModelScope.launch { repository.inserir(tarefa) }
+
+    fun observarTarefa(id: Int): Flow<Tarefa?> = repository.observarPorId(id)
 
     fun atualizar(tarefa: Tarefa) = viewModelScope.launch { repository.atualizar(tarefa) }
 
