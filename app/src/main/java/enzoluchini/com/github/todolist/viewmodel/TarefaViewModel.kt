@@ -24,8 +24,6 @@ class TarefaViewModel(private val repository: TarefaRepository) : ViewModel() {
 
     fun inserir(tarefa: Tarefa) = viewModelScope.launch { repository.inserir(tarefa) }
 
-    fun observarTarefa(id: Int): Flow<Tarefa?> = repository.observarPorId(id)
-
     fun atualizar(tarefa: Tarefa) = viewModelScope.launch { repository.atualizar(tarefa) }
 
     fun deletar(tarefa: Tarefa) = viewModelScope.launch { repository.deletar(tarefa) }

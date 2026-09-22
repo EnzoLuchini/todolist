@@ -19,28 +19,21 @@ private object Rotas {
     fun formulario(tarefaId: Int) = "$FORMULARIO/$tarefaId"
 }
 
+
 @Composable
 fun AppNavigation(viewModel: TarefaViewModel) {
     val navController = rememberNavController()
 
-    NavHost(navController = navController, startDestination = Rotas.LISTA) {
-        composable(Rotas.LISTA) {
+    NavHost(navController = navController, startDestination = "lista") {
+        composable("lista") {
             ListaTarefasScreen(
                 viewModel = viewModel,
-                onNovaTarefa = { navController.navigate(Rotas.formulario(0)) },
-                onEditarTarefa = { id -> navController.navigate(Rotas.formulario(id)) }
+                onNovaTarefa = { navController.navigate("formulario/0") },
+                onEditarTarefa = { id -> navController.navigate("formulario/$id") }
             )
         }
-        composable(
-            route = Rotas.FORMULARIO_COM_ID,
-            arguments = listOf(
-                navArgument(Rotas.TAREFA_ID) {
-                    type = NavType.IntType
-                    defaultValue = 0
-                }
-            )
-        ) { backStackEntry ->
-            val tarefaId = backStackEntry.arguments?.getInt(Rotas.TAREFA_ID) ?: 0
+        composable("formulario/{tarefaId}") { backStackEntry ->
+            val tarefaId = backStackEntry.arguments?.getString("tarefaId")?.toInt() ?: 0
             FormularioTarefaScreen(
                 viewModel = viewModel,
                 tarefaId = tarefaId,

@@ -94,3 +94,19 @@ Todas as capturas da pasta `docs/evidencias` foram produzidas no emulador durant
 | Exclusão concluída | Persistência após reinício |
 | --- | --- |
 | <img src="docs/evidencias/10-tarefa-excluida.png" width="240" alt="Lista após excluir a tarefa"> | <img src="docs/evidencias/11-persistencia-apos-reinicio.png" width="240" alt="Tarefa persistida após reinício do aplicativo"> |
+
+## Exclusão com confirmação
+
+Ao tocar no ícone de lixeira, a tarefa não é removida imediatamente. Um diálogo do
+Material 3 é exibido sobre a própria tela da lista, apresentando o título da tarefa
+selecionada e as ações **Cancelar** e **Excluir**. Cancelar fecha o diálogo sem alterar
+a lista; Excluir remove apenas a tarefa escolhida e fecha o diálogo. A sequência completa
+está documentada em [EVIDENCIAS_EXCLUSAO.md](EVIDENCIAS_EXCLUSAO.md).
+
+| Lista antes | Diálogo aberto | Após cancelar |
+| --- | --- | --- |
+| <img src="docs/images/exclusao/01-lista-antes.png" width="240" alt="Lista antes da exclusão"> | <img src="docs/images/exclusao/02-dialogo-aberto.png" width="240" alt="Diálogo de confirmação aberto"> | <img src="docs/images/exclusao/03-apos-cancelar.png" width="240" alt="Lista inalterada após cancelar"> |
+
+| Diálogo novamente | Após excluir |
+| --- | --- |
+| <img src="docs/images/exclusao/04-dialogo-novamente.png" width="240" alt="Diálogo aberto novamente"> | <img src="docs/images/exclusao/05-apos-excluir.png" width="240" alt="Lista após confirmar a exclusão"> |
